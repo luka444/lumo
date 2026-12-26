@@ -1,0 +1,135 @@
+/* Colors come from the game's own menus. */
+:root {
+  --night: #1b1c3a;
+  --deep: #12132a;
+  --gold: #ffd45e;
+  --text: #e6e8ff;
+  --scarf: #a8322d;
+  --h: max(100svh, 600px);      /* scene height */
+  --w: calc(var(--h) * 2.37037); /* width of one background tile (384 x 162) */
+  --ground: 130px;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--night);
+  color: var(--text);
+  font: 400 1.125rem/1.55 Bahnschrift, "DIN Alternate", "Segoe UI", system-ui, sans-serif;
+}
+h1, h2, p, figure, dl, dd { margin: 0; }
+h2 { font-size: 2rem; line-height: 1.2; color: var(--gold); margin-bottom: 1.5rem; }
+:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The scene */
+.scene { position: relative; height: var(--h); overflow: hidden; background: var(--deep); }
+.backdrop, .world, .world i { position: absolute; inset: 0; }
+.world { opacity: 0; transition: opacity .5s; }
+.scene[data-world=forest] .forest,
+.scene[data-world=cavern] .cavern,
+.scene[data-world=castle] .castle,
+.scene[data-world=ice] .ice { opacity: 1; }
+.world i { image-rendering: pixelated; background-repeat: repeat-x; }
+.sky, .far, .mid, .near { background-size: var(--w) 100%; animation: layer linear infinite; }
+.world .sky { animation: none; }
+.far { animation-duration: 90s; }
+.mid { animation-duration: 45s; }
+.near { animation-duration: 22s; }
+.world .far, .world .mid, .world .near { bottom: 60px; top: -60px; }
+.world .stone { top: auto; height: var(--ground); background-repeat: repeat; animation: stone .8s linear infinite; }
+.world .grass { top: auto; bottom: calc(var(--ground) - 34px); height: 37px; animation: grass 1.275s linear infinite; }
+@keyframes layer { to { background-position-x: calc(var(--w) * -1); } }
+@keyframes stone { to { background-position-x: -192px; } }
+@keyframes grass { to { background-position-x: -306px; } }
+
+.forest .sky { background-image: url(img/forest/sky.png); }
+.forest .far { background-image: url(img/forest/far.png); }
+.forest .mid { background-image: url(img/forest/mid.png); }
+.forest .near { background-image: url(img/forest/near.png); }
+.forest .stone { background-image: url(img/forest/stone.png); }
+.forest .grass { background-image: url(img/forest/grass.png); }
+.cavern .sky { background-image: url(img/cavern/sky.png); }
+.cavern .far { background-image: url(img/cavern/far.png); }
+.cavern .mid { background-image: url(img/cavern/mid.png); }
+.cavern .near { background-image: url(img/cavern/near.png); }
+.cavern .stone { background-image: url(img/cavern/stone.png); }
+.cavern .grass { background-image: url(img/cavern/grass.png); }
+.castle .sky { background-image: url(img/castle/sky.png); }
+.castle .far { background-image: url(img/castle/far.png); }
+.castle .mid { background-image: url(img/castle/mid.png); }
+.castle .near { background-image: url(img/castle/near.png); }
+.castle .stone { background-image: url(img/castle/stone.png); }
+.castle .grass { background-image: url(img/castle/grass.png); }
+.ice .sky { background-image: url(img/ice/sky.png); }
+.ice .far { background-image: url(img/ice/far.png); }
+.ice .mid { background-image: url(img/ice/mid.png); }
+.ice .near { background-image: url(img/ice/near.png); }
+.ice .stone { background-image: url(img/ice/stone.png); }
+.ice .grass { background-image: url(img/ice/grass.png); }
+
+.hero {
+  position: absolute; left: 62%; bottom: calc(var(--ground) - 6px);
+  width: 224px; height: 224px;
+  background: url(img/hero.png) -224px 0 / 2016px 224px no-repeat;
+  image-rendering: pixelated;
+  animation: run .48s step-end infinite;
+}
+@keyframes run {
+  0% { background-position-x: -224px; }
+  25% { background-position-x: -448px; }
+  50% { background-position-x: -672px; }
+  75% { background-position-x: -896px; }
+}
+.still .world i, .still .hero { animation-play-state: paused; }
+.still .hero { animation: none; background-position-x: 0; }
+
+.intro { position: relative; width: min(30rem, 100% - 3rem); margin-left: clamp(1.5rem, 8vw, 8rem); padding-top: clamp(3rem, 14svh, 9rem); font-weight: 600; }
+h1 {
+  font-size: clamp(5.5rem, 15vw, 10rem); line-height: .9; font-weight: 700; color: var(--gold);
+  text-transform: uppercase; margin: 0 0 1.25rem -.04em;
+  text-shadow: 0 6px 0 var(--night), 4px 0 0 var(--night), -4px 0 0 var(--night), 0 -4px 0 var(--night);
+}
+.intro p { width: fit-content; padding: .6rem 1rem; background: var(--night); }
+.intro .facts { padding-block: .3rem; font-size: 1rem; }
+.download {
+  display: inline-block; margin: 1.25rem 0 1.25rem; padding: .8rem 1.75rem;
+  background: var(--gold); color: var(--night); text-decoration: none;
+  font-size: 1.5rem; font-weight: 700; border: 4px solid var(--night); box-shadow: 0 6px 0 var(--night);
+}
+.download:hover { background: #ffe9a0; }
+.download:active { transform: translateY(6px); box-shadow: none; }
+
+.bar { position: absolute; inset: auto 0 0; padding: 1.25rem clamp(1.5rem, 8vw, 8rem); display: flex; justify-content: space-between; gap: 1rem; }
+.worlds { display: flex; flex-wrap: wrap; gap: .5rem; }
+.bar button { font: inherit; font-size: 1rem; font-weight: 600; min-height: 44px; padding: .4rem 1rem; color: var(--text); background: var(--night); border: 2px solid transparent; cursor: pointer; }
+.bar button:hover { border-color: var(--text); }
+.bar button[aria-pressed=true] { color: var(--gold); border-color: var(--gold); }
+.pause { flex: none; align-self: end; }
+
+/* Below the scene */
+main { max-width: 76rem; margin: auto; padding: 5rem clamp(1.5rem, 5vw, 3rem); display: grid; gap: 5rem; }
+.story { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+.story img { display: block; width: 100%; height: auto; image-rendering: pixelated; margin-bottom: .9rem; }
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+ol { margin: 0; padding-left: 1.4rem; }
+li { padding-left: .4rem; margin-bottom: 1rem; }
+li::marker { color: var(--gold); font-weight: 700; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; }
+dl + p { margin-top: 1rem; }
+dd { flex: none; }
+kbd { display: inline-block; min-width: 2rem; padding: .05rem .5rem; text-align: center; font: inherit; font-weight: 600; background: var(--text); color: var(--night); border-radius: 4px; box-shadow: 0 3px 0 #8a8db8; }
+
+@media (max-width: 760px) {
+  :root { --h: max(100svh, 760px); --ground: 190px; }
+  .hero { left: calc(50% - 84px); width: 168px; height: 168px; background-size: 1512px 168px; animation-name: run-small; }
+  .intro { padding-top: 2.5rem; margin-left: 1.5rem; }
+  .worlds { display: grid; grid-template-columns: 1fr 1fr; flex: 1; }
+  .bar { flex-direction: column; gap: .5rem; }
+  .bar button { padding-inline: .5rem; }
+  .story, .split { grid-template-columns: 1fr; }
+}
+@keyframes run-small {
+  0% { background-position-x: -168px; }
+  25% { background-position-x: -336px; }
+  50% { background-position-x: -504px; }
+  75% { background-position-x: -672px; }
+}

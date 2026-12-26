@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lumo: download the game for Windows</title>
+<meta name="description" content="Lumo is a free pixel platformer for Windows. Run through four worlds and bring the Great Fire home.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="scene" data-world="forest">
+  <div class="backdrop" aria-hidden="true">
+    <div class="world forest"><i class="sky"></i><i class="far"></i><i class="mid"></i><i class="near"></i><i class="stone"></i><i class="grass"></i></div>
+    <div class="world cavern"><i class="sky"></i><i class="far"></i><i class="mid"></i><i class="near"></i><i class="stone"></i><i class="grass"></i></div>
+    <div class="world castle"><i class="sky"></i><i class="far"></i><i class="mid"></i><i class="near"></i><i class="stone"></i><i class="grass"></i></div>
+    <div class="world ice"><i class="sky"></i><i class="far"></i><i class="mid"></i><i class="near"></i><i class="stone"></i><i class="grass"></i></div>
+    <div class="hero"></div>
+  </div>
+
+  <div class="intro">
+    <h1>Lumo</h1>
+    <p>The Great Fire was stolen and the world went dark. Run, jump and fight through 25 levels to bring it home.</p>
+    <a class="download" href="https://github.com/luka444/lumo/releases/latest/download/Lumo.exe">Download Lumo</a>
+    <p class="facts">Free, for Windows 10 and 11 (107 MB)</p>
+  </div>
+
+  <div class="bar">
+    <div class="worlds" role="group" aria-label="Choose a world to look at">
+      <button type="button" data-go="forest" aria-pressed="true">The Old Forest</button>
+      <button type="button" data-go="cavern" aria-pressed="false">Crystal Caves</button>
+      <button type="button" data-go="castle" aria-pressed="false">Ember Lands</button>
+      <button type="button" data-go="ice" aria-pressed="false">Frozen Peaks</button>
+    </div>
+    <button type="button" class="pause">Pause</button>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>How it begins</h2>
+    <div class="story">
+      <figure><img src="img/fire.png" width="576" height="324" alt="Lumo's village at night, lit by the Great Fire"><figcaption>Lumo's village was warm and safe. The Great Fire burned there day and night.</figcaption></figure>
+      <figure><img src="img/stolen.png" width="576" height="324" alt="The red horned monster Emberjaw beside the stolen fire"><figcaption>But one night, the monster Emberjaw came and stole the fire.</figcaption></figure>
+      <figure><img src="img/leave.png" width="576" height="324" alt="Lumo running into the dark forest"><figcaption>Lumo did not wait. “I will bring our fire home.”</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="split">
+    <div>
+      <h2>Start playing</h2>
+      <ol>
+        <li>Download <b>Lumo.exe</b>. It is one file, so there is nothing to install.</li>
+        <li>Open it from your Downloads folder.</li>
+        <li>If Windows shows a blue “Windows protected your PC” window, choose <b>More info</b>, then <b>Run anyway</b>. It appears because this is a small home-made game without a paid certificate.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Controls</h2>
+      <dl>
+        <div><dt>Move</dt><dd><kbd>A</kbd> <kbd>D</kbd> or <kbd>←</kbd> <kbd>→</kbd></dd></div>
+        <div><dt>Jump</dt><dd><kbd>Space</kbd></dd></div>
+        <div><dt>Dash, after level 3</dt><dd><kbd>X</kbd></dd></div>
+        <div><dt>Throw a crystal, after level 5</dt><dd><kbd>C</kbd></dd></div>
+        <div><dt>Glide, after level 15</dt><dd>hold <kbd>Space</kbd></dd></div>
+        <div><dt>Pause</dt><dd><kbd>Esc</kbd></dd></div>
+        <div><dt>Full screen</dt><dd><kbd>F11</kbd></dd></div>
+      </dl>
+      <p>A gamepad works too.</p>
+    </div>
+  </section>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
